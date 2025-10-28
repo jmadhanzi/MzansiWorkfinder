@@ -5,9 +5,9 @@ let twilioClient = null;
 
 // Initialize Twilio client
 try {
-  if (process.env.TWILIO_SID && process.env.TWILIO_AUTH_TOKEN) {
+  if (process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN) {
     twilioClient = twilio(
-      process.env.TWILIO_SID,
+      process.env.TWILIO_ACCOUNT_SID,
       process.env.TWILIO_AUTH_TOKEN
     );
     logger.info('Twilio client initialized successfully');
@@ -33,7 +33,7 @@ async function sendWhatsAppMessage(to, message) {
   try {
     // Ensure 'to' number has whatsapp: prefix
     const recipientNumber = to.startsWith('whatsapp:') ? to : `whatsapp:${to}`;
-    const fromNumber = `whatsapp:${process.env.TWILIO_NUMBER}`;
+    const fromNumber = process.env.TWILIO_WHATSAPP_NUMBER || process.env.TWILIO_WHATSAPP_SANDBOX_NUMBER;
 
     const response = await twilioClient.messages.create({
       body: message,
@@ -65,7 +65,7 @@ async function sendWhatsAppMessageWithMedia(to, message, mediaUrl) {
 
   try {
     const recipientNumber = to.startsWith('whatsapp:') ? to : `whatsapp:${to}`;
-    const fromNumber = `whatsapp:${process.env.TWILIO_NUMBER}`;
+    const fromNumber = process.env.TWILIO_WHATSAPP_NUMBER || process.env.TWILIO_WHATSAPP_SANDBOX_NUMBER;
 
     const response = await twilioClient.messages.create({
       body: message,

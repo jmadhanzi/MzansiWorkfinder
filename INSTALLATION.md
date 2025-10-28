@@ -1,347 +1,326 @@
-# Installation Guide - MzansiWorkfinder
+# 🚀 MzansiWorkfinder Installation Guide
 
-Complete step-by-step guide to install and run MzansiWorkfinder on your local machine.
+This guide will help you set up the MzansiWorkfinder application on your local machine or server.
 
-## Prerequisites
+## 📋 Prerequisites
 
-Before starting, ensure you have:
+Before you begin, ensure you have the following installed:
 
-- **Node.js 16+** and npm installed ([Download](https://nodejs.org/))
-- **MongoDB** installed locally OR a MongoDB Atlas account ([Get Started](https://www.mongodb.com/))
-- **Twilio account** with WhatsApp enabled ([Sign Up](https://www.twilio.com/))
-- **OpenAI API key** (optional, for AI features) ([Get Key](https://platform.openai.com/))
-- **Git** installed
+- **Node.js** (version 16 or higher) - [Download here](https://nodejs.org/)
+- **npm** (comes with Node.js)
+- **MongoDB** (local installation or MongoDB Atlas account)
+- **Git** - [Download here](https://git-scm.com/)
 
-## Step 1: Clone the Repository
+### Optional (for full functionality):
+- **Twilio Account** (for WhatsApp integration)
+- **OpenAI API Key** (for AI features)
+
+## 🛠️ Installation Steps
+
+### 1. Clone the Repository
 
 ```bash
-git clone <your-repository-url>
-cd MzansiWorkfinder
+git clone <repository-url>
+cd mzansi-workfinder
 ```
 
-## Step 2: Install Dependencies
+### 2. Install Dependencies
 
-### Backend Dependencies
-
+Install backend dependencies:
 ```bash
 npm install
 ```
 
-### Frontend Dependencies
-
+Install frontend dependencies:
 ```bash
 cd frontend
 npm install
 cd ..
 ```
 
-## Step 3: Set Up MongoDB
-
-### Option A: Local MongoDB
-
-1. **Install MongoDB:**
-
-   **macOS:**
-   ```bash
-   brew tap mongodb/brew
-   brew install mongodb-community
-   ```
-
-   **Ubuntu/Debian:**
-   ```bash
-   sudo apt-get install -y mongodb-org
-   ```
-
-   **Windows:**
-   Download from [MongoDB Download Center](https://www.mongodb.com/try/download/community)
-
-2. **Start MongoDB:**
-
-   **macOS:**
-   ```bash
-   brew services start mongodb-community
-   ```
-
-   **Linux:**
-   ```bash
-   sudo systemctl start mongod
-   ```
-
-   **Windows:**
-   MongoDB starts automatically as a service
-
-3. **Verify MongoDB is running:**
-   ```bash
-   mongosh
-   ```
-
-### Option B: MongoDB Atlas (Cloud - Recommended)
-
-1. Go to [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)
-2. Create a free account
-3. Create a new cluster (M0 Free tier)
-4. Wait for cluster to deploy (5-10 minutes)
-5. Click "Connect" → "Connect your application"
-6. Copy the connection string
-7. Create database user:
-   - Username: `mzansiuser`
-   - Password: (choose a strong password)
-8. Whitelist IP address: `0.0.0.0/0` (for development)
-9. Save the connection string for next step
-
-## Step 4: Set Up Twilio WhatsApp
-
-1. **Sign up for Twilio:**
-   - Go to [Twilio](https://www.twilio.com/)
-   - Create a free account
-   - Verify your email and phone number
-
-2. **Access WhatsApp Sandbox:**
-   - Go to Console → Messaging → Try it out → Send a WhatsApp message
-   - You'll see instructions to join the sandbox
-
-3. **Join the Sandbox:**
-   - Send the code (e.g., `join <your-code>`) to the Twilio WhatsApp number
-   - You'll receive a confirmation message
-
-4. **Get Your Credentials:**
-   - **Account SID**: Found in Console Dashboard
-   - **Auth Token**: Found in Console Dashboard (click "View" to reveal)
-   - **Twilio Number**: WhatsApp sandbox number (e.g., +14155238886)
-
-5. **Save credentials** for the next step
-
-## Step 5: Get OpenAI API Key (Optional)
-
-For AI-powered features:
-
-1. Go to [OpenAI Platform](https://platform.openai.com/)
-2. Sign up or log in
-3. Navigate to API Keys section
-4. Click "Create new secret key"
-5. Copy and save the key (you won't see it again!)
-
-## Step 6: Configure Environment Variables
-
-1. **Copy the example file:**
-   ```bash
-   cp .env.example .env
-   ```
-
-2. **Edit .env file:**
-   ```bash
-   nano .env
-   # or use your preferred editor
-   ```
-
-3. **Fill in your credentials:**
-
-   ```env
-   # MongoDB Configuration
-   MONGO_URI=mongodb://localhost:27017/sa_jobs
-   # OR for Atlas: mongodb+srv://mzansiuser:password@cluster.mongodb.net/sa_jobs
-
-   # Twilio Configuration
-   TWILIO_SID=ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-   TWILIO_AUTH_TOKEN=your_auth_token_here
-   TWILIO_NUMBER=+14155238886
-
-   # OpenAI Configuration (Optional)
-   OPENAI_API_KEY=sk-your-openai-key-here
-
-   # Server Configuration
-   PORT=3000
-   NODE_ENV=development
-
-   # Frontend URL (for CORS)
-   FRONTEND_URL=http://localhost:3001
-   ```
-
-4. **Save the file**
-
-## Step 7: Set Up ngrok (for WhatsApp Webhook)
-
-ngrok creates a secure tunnel to your localhost, required for Twilio webhooks.
-
-1. **Install ngrok:**
-
-   **macOS:**
-   ```bash
-   brew install ngrok
-   ```
-
-   **Linux:**
-   ```bash
-   wget https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-v3-stable-linux-amd64.tgz
-   tar -xvzf ngrok-v3-stable-linux-amd64.tgz
-   sudo mv ngrok /usr/local/bin
-   ```
-
-   **Windows:**
-   Download from [ngrok.com/download](https://ngrok.com/download)
-
-2. **Sign up for ngrok** (free): [ngrok.com](https://ngrok.com/)
-
-3. **Authenticate ngrok:**
-   ```bash
-   ngrok config add-authtoken <your-auth-token>
-   ```
-
-## Step 8: Run the Application
-
-You'll need **3 terminal windows**.
-
-### Terminal 1: Start Backend
-
+Or use the convenience script:
 ```bash
-npm start
-# or for development with auto-reload:
+npm run install-all
+```
+
+### 3. Environment Configuration
+
+Copy the example environment file:
+```bash
+cp .env.example .env
+```
+
+Edit the `.env` file with your configuration:
+
+```env
+# Database Configuration
+MONGODB_URI=mongodb://localhost:27017/mzansiworkfinder
+
+# Server Configuration
+PORT=3000
+NODE_ENV=development
+FRONTEND_URL=http://localhost:3001
+
+# Twilio WhatsApp Configuration (Optional)
+TWILIO_ACCOUNT_SID=your_twilio_account_sid
+TWILIO_AUTH_TOKEN=your_twilio_auth_token
+TWILIO_WHATSAPP_NUMBER=whatsapp:+14155238886
+
+# OpenAI Configuration (Optional)
+OPENAI_API_KEY=your_openai_api_key_here
+
+# Scraping Configuration
+SCRAPE_ON_STARTUP=false
+SCRAPING_INTERVAL_HOURS=6
+```
+
+### 4. Database Setup
+
+#### Option A: Local MongoDB
+1. Install MongoDB locally
+2. Start MongoDB service
+3. Create database: `mzansiworkfinder`
+4. Update `MONGODB_URI` in `.env`
+
+#### Option B: MongoDB Atlas (Recommended)
+1. Create account at [MongoDB Atlas](https://www.mongodb.com/atlas)
+2. Create a new cluster
+3. Get connection string
+4. Update `MONGODB_URI` in `.env`
+
+### 5. WhatsApp Integration (Optional)
+
+1. Create [Twilio Account](https://www.twilio.com/)
+2. Enable WhatsApp Sandbox
+3. Get your credentials from Twilio Console
+4. Update Twilio settings in `.env`
+5. Set webhook URL: `https://your-domain.com/whatsapp`
+
+### 6. AI Features (Optional)
+
+1. Get OpenAI API key from [OpenAI Platform](https://platform.openai.com/)
+2. Add key to `.env` file
+3. AI features will be automatically enabled
+
+## 🚀 Running the Application
+
+### Development Mode
+
+**Terminal 1 - Backend:**
+```bash
 npm run dev
+# or
+npm start
 ```
 
-You should see:
-```
-🚀 MzansiWorkfinder server running on port 3000
-MongoDB Connected: localhost
-```
-
-### Terminal 2: Start Frontend
-
+**Terminal 2 - Frontend:**
 ```bash
 cd frontend
 npm start
 ```
 
-Browser will open at `http://localhost:3001`
-
-### Terminal 3: Start ngrok
-
+**Terminal 3 - Ngrok (for WhatsApp webhook):**
 ```bash
 ngrok http 3000
 ```
 
-You should see:
+### Production Mode
+
+**Build frontend:**
+```bash
+cd frontend
+npm run build
+cd ..
 ```
-Forwarding    https://abc123.ngrok.io -> http://localhost:3000
+
+**Start production server:**
+```bash
+NODE_ENV=production npm start
 ```
 
-**Important:** Copy the HTTPS URL (e.g., `https://abc123.ngrok.io`)
+## 🌐 Access the Application
 
-## Step 9: Configure Twilio Webhook
+- **Frontend Dashboard:** http://localhost:3001
+- **Backend API:** http://localhost:3000
+- **API Health Check:** http://localhost:3000/health
 
-1. Go to [Twilio Console](https://console.twilio.com/)
-2. Navigate to: **Messaging** → **Settings** → **WhatsApp Sandbox Settings**
-3. Under "When a message comes in":
-   - Paste: `https://your-ngrok-url.ngrok.io/whatsapp`
-   - Example: `https://abc123.ngrok.io/whatsapp`
-   - Method: **POST**
-4. Click **Save**
+## 📱 WhatsApp Setup
 
-## Step 10: Test the Application
-
-### Test WhatsApp Bot
-
-1. **Send a message** to the Twilio WhatsApp number
-2. Try these commands:
-   ```
-   help
-   developer
-   nurse in Cape Town
-   latest
+1. **Get Ngrok URL:**
+   ```bash
+   ngrok http 3000
+   # Copy the HTTPS URL (e.g., https://abc123.ngrok.io)
    ```
 
-3. You should receive job listings!
+2. **Configure Twilio Webhook:**
+   - Go to Twilio Console → Messaging → WhatsApp Sandbox
+   - Set webhook URL: `https://your-ngrok-url.ngrok.io/whatsapp`
+   - Save configuration
 
-### Test Admin Dashboard
+3. **Test WhatsApp:**
+   - Send "join <sandbox-code>" to your Twilio WhatsApp number
+   - Send "help" to see available commands
 
-1. **Open browser**: `http://localhost:3001`
-2. You should see the dashboard with stats
-3. Navigate to "Jobs" to see job listings
-4. Try triggering a manual scrape
+## 🔧 Configuration Options
 
-## Troubleshooting
+### Environment Variables
 
-### MongoDB Connection Failed
+| Variable | Description | Required | Default |
+|----------|-------------|----------|---------|
+| `MONGODB_URI` | MongoDB connection string | Yes | - |
+| `PORT` | Server port | No | 3000 |
+| `NODE_ENV` | Environment mode | No | development |
+| `FRONTEND_URL` | Frontend URL for CORS | No | http://localhost:3001 |
+| `TWILIO_ACCOUNT_SID` | Twilio Account SID | No | - |
+| `TWILIO_AUTH_TOKEN` | Twilio Auth Token | No | - |
+| `TWILIO_WHATSAPP_NUMBER` | Twilio WhatsApp Number | No | - |
+| `OPENAI_API_KEY` | OpenAI API Key | No | - |
+| `SCRAPE_ON_STARTUP` | Run scraping on startup | No | false |
+| `SCRAPING_INTERVAL_HOURS` | Scraping interval | No | 6 |
+
+### Scraping Configuration
+
+The application automatically scrapes jobs every 6 hours. You can:
+
+1. **Change interval:** Update `SCRAPING_INTERVAL_HOURS` in `.env`
+2. **Manual scraping:** Use the admin dashboard
+3. **Disable auto-scraping:** Set `SCRAPING_INTERVAL_HOURS=0`
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+**1. MongoDB Connection Failed**
+```
+Error: MongoDB Connection Error
+```
+- Check if MongoDB is running
+- Verify connection string in `.env`
+- Ensure database exists
+
+**2. Twilio Webhook Not Working**
+```
+Error: Twilio webhook not responding
+```
+- Verify ngrok is running
+- Check webhook URL in Twilio console
+- Review server logs
+
+**3. No Jobs Found**
+```
+No jobs available right now
+```
+- Check network connectivity
+- Update scraper selectors (sites may have changed)
+- Review logs for scraping errors
+
+**4. Frontend Not Loading**
+```
+Cannot connect to backend
+```
+- Ensure backend is running on port 3000
+- Check CORS configuration
+- Verify `FRONTEND_URL` in `.env`
+
+### Logs
+
+Check application logs:
+```bash
+# Backend logs
+tail -f logs/combined.log
+tail -f logs/error.log
+
+# Or check console output
+npm run dev
+```
+
+### Database Issues
+
+**Reset database:**
+```bash
+# Connect to MongoDB
+mongo
+use mzansiworkfinder
+db.dropDatabase()
+```
+
+**Check collections:**
+```bash
+mongo
+use mzansiworkfinder
+show collections
+db.jobs.countDocuments()
+db.users.countDocuments()
+```
+
+## 🔒 Security Considerations
+
+1. **Environment Variables:** Never commit `.env` file
+2. **API Keys:** Keep all API keys secure
+3. **Database:** Use strong passwords for MongoDB
+4. **CORS:** Configure proper CORS settings for production
+5. **Rate Limiting:** Adjust rate limits based on usage
+
+## 📊 Monitoring
+
+### Health Checks
+
+- **API Health:** `GET /health`
+- **Database:** Check MongoDB connection
+- **WhatsApp:** Test webhook endpoint
+
+### Performance
+
+- Monitor memory usage
+- Check scraping performance
+- Review error logs regularly
+
+## 🚀 Deployment
+
+### Docker Deployment
+
+Create `Dockerfile`:
+```dockerfile
+FROM node:16-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN cd frontend && npm install && npm run build
+EXPOSE 3000
+CMD ["npm", "start"]
+```
+
+### PM2 Deployment
 
 ```bash
-# Check if MongoDB is running
-mongosh
-
-# If not running, start it:
-brew services start mongodb-community  # macOS
-sudo systemctl start mongod           # Linux
+npm install -g pm2
+pm2 start ecosystem.config.js
+pm2 save
+pm2 startup
 ```
 
-### Twilio Webhook Not Working
-
-1. ✅ Verify ngrok is running
-2. ✅ Check webhook URL in Twilio console includes `/whatsapp`
-3. ✅ Ensure backend server is running
-4. ✅ Check backend terminal for incoming requests
-5. ✅ Verify you joined the WhatsApp sandbox
-
-### No Jobs Found
-
-1. Jobs need to be scraped first
-2. Go to Dashboard → Scraper Control
-3. Enter keyword (e.g., "developer") and location (e.g., "Johannesburg")
-4. Click "Start Scraping"
-5. Wait 30 seconds, then search again
-
-### Frontend Can't Connect to Backend
-
-1. ✅ Ensure backend is running on port 3000
-2. ✅ Check `FRONTEND_URL` in `.env`
-3. ✅ Clear browser cache
-4. ✅ Check browser console for CORS errors
-
-### OpenAI Errors
-
-- OpenAI is optional - app works without it
-- Verify API key is correct
-- Check API quota at [OpenAI Platform](https://platform.openai.com/account/usage)
-- Ensure you have credits available
-
-## Next Steps
-
-### Production Deployment
-
-For production deployment, see:
-- [Railway Deployment](https://railway.app/)
-- [Heroku Deployment](https://www.heroku.com/)
-- [DigitalOcean Deployment](https://www.digitalocean.com/)
-
-### Updating Scrapers
-
-If job sites change their HTML structure:
-
-1. Open `backend/services/jobsScraper.js`
-2. Update selectors for the specific site
-3. Test with manual scraping
-
-### Adding New Job Sources
-
-1. Add new scraper function in `jobsScraper.js`
-2. Add to `scrapeAllJobs()` sources array
-3. Test thoroughly
-
-## Support
+## 📞 Support
 
 If you encounter issues:
 
-1. Check logs in `logs/` directory
-2. Review backend terminal output
-3. Check browser console (F12)
-4. Verify all credentials in `.env`
+1. Check the troubleshooting section
+2. Review application logs
+3. Check GitHub issues
+4. Create a new issue with details
 
-## Success!
+## 🎉 Success!
 
-You should now have:
+Once everything is running:
 
-- ✅ Backend running on `http://localhost:3000`
-- ✅ Frontend running on `http://localhost:3001`
-- ✅ WhatsApp bot responding to messages
-- ✅ Admin dashboard accessible
-- ✅ Job scraping working
+1. ✅ Backend API responding
+2. ✅ Frontend dashboard accessible
+3. ✅ Database connected
+4. ✅ WhatsApp webhook configured (optional)
+5. ✅ AI features working (optional)
 
-Happy job finding! 🇿🇦
+You're ready to help South African job seekers find their dream jobs! 🇿🇦
+
+---
+
+**Made with ❤️ for South African job seekers**
